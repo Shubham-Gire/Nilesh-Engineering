@@ -142,6 +142,33 @@ const clients = [
   "Laxmi Organic Pvt. Ltd., Mahad",
 ];
 
+const clientLogos = [
+  { name: "IPCA", image: "brochure-logo-01.png" },
+  { name: "Jain Irrigation Systems", image: "brochure-logo-02.png" },
+  { name: "Harman", image: "brochure-logo-03.png" },
+  { name: "Brintons", image: "brochure-logo-04.png" },
+  { name: "Fresenius Kabi", image: "brochure-logo-05.png" },
+  { name: "Allana", image: "brochure-logo-06.png" },
+  { name: "AB InBev", image: "brochure-logo-07.png" },
+  { name: "Taiyo", image: "brochure-logo-08.png" },
+  { name: "PepsiCo", image: "brochure-logo-09.png" },
+  { name: "BKT", image: "brochure-logo-10.png" },
+  { name: "Lupin", image: "brochure-logo-11.png" },
+  { name: "John Distilleries", image: "brochure-logo-12.png" },
+  { name: "UB Group", image: "brochure-logo-13.png" },
+  { name: "Concept Group", image: "brochure-logo-14.png" },
+  { name: "Pidilite", image: "brochure-logo-15.png" },
+  { name: "Carlsberg", image: "brochure-logo-16.png" },
+  { name: "SAB Miller", image: "brochure-logo-17.png" },
+  { name: "Garware", image: "brochure-logo-18.png" },
+  { name: "Wockhardt", image: "brochure-logo-24.png" },
+  { name: "Mondelēz International", image: "brochure-logo-19.png" },
+  { name: "Laxmi Organic", image: "brochure-logo-20.png" },
+  { name: "Jain Farm Fresh", image: "brochure-logo-21.png" },
+  { name: "Align Components", image: "brochure-logo-22.png" },
+  { name: "Pfizer", image: "brochure-logo-23.png" },
+];
+
 const credentials = [
   { value: "Class I", label: "IBR-approved manufacturer" },
   { value: "125 kg/cm²", label: "Pressure-part approval" },
@@ -457,10 +484,20 @@ function Clients() {
             The company brochure lists 46 customers across pharmaceuticals, food and beverage, paper, textiles, chemicals and manufacturing.
           </p>
         </div>
-        <div className="client-grid">
-          {clients.map((client) => <div className="client-name" key={client}>{client}</div>)}
+        <div className="client-grid" aria-label="Customer logos featured in the company brochure">
+          {clientLogos.map((client) => (
+            <div className="client-logo" key={client.name}>
+              <img src={`/images/clients/${client.image}`} alt={client.name} loading="lazy" />
+            </div>
+          ))}
         </div>
-        <div className="client-note"><Check size={16} /> Customer names and locations are presented as listed in the company brochure</div>
+        <details className="client-list">
+          <summary>View all 46 customers named in the brochure</summary>
+          <ol>
+            {clients.map((client) => <li key={client}>{client}</li>)}
+          </ol>
+        </details>
+        <div className="client-note"><Check size={16} /> Customer logos are reproduced from the company brochure</div>
       </div>
     </section>
   );

@@ -335,19 +335,37 @@ img { display: block; width: 100%; }
 .clients-section { background: #f8f9f7; }
 .clients-top h2 { margin-top: 17px; }
 .client-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #dfe5e1; border-left: 1px solid #dfe5e1; }
-.client-name {
+.client-logo {
   min-height: 82px;
   display: grid;
   place-items: center;
-  padding: 15px;
-  color: #52635f;
+  padding: 12px 20px;
+  background: #fff;
   border-right: 1px solid #dfe5e1;
   border-bottom: 1px solid #dfe5e1;
-  font: 600 14px var(--serif);
-  text-align: center;
-  transition: color .2s, background .2s;
+  transition: background .2s;
 }
-.client-name:hover { color: var(--blue); background: #eef2ef; }
+.client-logo:hover { background: #f0f3f0; }
+.client-logo img { width: 100%; max-width: 220px; height: 66px; object-fit: contain; }
+.client-list { margin-top: 21px; border-bottom: 1px solid #dfe5e1; }
+.client-list summary {
+  width: fit-content;
+  padding: 10px 0;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.client-list ol {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 30px;
+  margin: 0;
+  padding: 10px 0 20px 22px;
+  color: #52635f;
+  font-size: 11px;
+  line-height: 1.8;
+}
 .client-note { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: #87918d; font-size: 10px; }
 .client-note svg { color: #64806d; }
 
@@ -450,7 +468,9 @@ a.contact-card:hover .contact-arrow { color: var(--orange); transform: translate
   .coil-advantages { grid-template-columns: 1fr; gap: 21px; padding: 22px; }
   .coil-advantages ul { grid-template-columns: 1fr; gap: 10px; }
   .client-grid { grid-template-columns: repeat(2, 1fr); }
-  .client-name { min-height: 68px; font-size: 12px; }
+  .client-logo { min-height: 68px; padding: 10px 12px; }
+  .client-logo img { height: 52px; }
+  .client-list ol { grid-template-columns: 1fr; }
   .contact-section { padding: 70px 0 60px; }
   .contact-inner { grid-template-columns: 1fr; gap: 37px; }
   .contact-copy h2 { font-size: 43px; }
