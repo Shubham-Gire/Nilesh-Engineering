@@ -343,10 +343,9 @@ function ProductCard({ product }) {
       <div className="product-image-wrap">
         <img src={product.image} alt={product.imageAlt} loading="lazy" />
         <span className="product-number">{product.number}</span>
-        <span className="product-image-icon"><Icon size={20} /></span>
       </div>
       <div className="product-info">
-        <div className="eyebrow product-eyebrow">INDUSTRIAL BOILER</div>
+        <div className="eyebrow product-eyebrow"><Icon size={15} /> INDUSTRIAL BOILER</div>
         <h3>{product.title}</h3>
         <p>{product.description}</p>
         <dl className="spec-list">
