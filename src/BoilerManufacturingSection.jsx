@@ -51,7 +51,7 @@ export default function BoilerManufacturingSection() {
           loadObserver.disconnect();
         }
       },
-      { rootMargin: "500px 0px" },
+      { rootMargin: "200px 0px" },
     );
     loadObserver.observe(el);
 

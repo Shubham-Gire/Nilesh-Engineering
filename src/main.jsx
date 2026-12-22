@@ -251,24 +251,22 @@ const galleryPhotos = [
   },
 ];
 
-function BrandEmblem({ size = 44 }) {
+function BrandEmblem({ size = 38 }) {
   return (
     <span className="brand-emblem" style={{ width: size, height: size }} aria-hidden="true">
-      <svg className="brand-rings" viewBox="0 0 100 100" fill="none">
-        <circle cx="50" cy="50" r="46" stroke="#8ab8d8" strokeWidth="5" strokeDasharray="240 28" opacity="0.65" />
-        <circle cx="50" cy="50" r="39" stroke="#366587" strokeWidth="7" strokeDasharray="215 30" transform="rotate(-35 50 50)" />
-        <circle cx="76" cy="20" r="9" fill="#5b9bd5" opacity="0.72" />
-        <circle cx="22" cy="80" r="6" fill="#8ab8d8" opacity="0.55" />
+      <svg viewBox="0 0 40 40" fill="none" className="brand-monogram">
+        <rect x="2" y="2" width="36" height="36" rx="4" fill="#183644" stroke="#df8246" strokeWidth="1.75" />
+        <path d="M11 29V11h3.2l6.6 11.4V11h3v18h-3.1l-6.7-11.5V29H11Z" fill="#ffffff" />
+        <path d="M26.5 11H33v2.6h-3.8v4.8h3.4v2.6h-3.4V29h-2.7V11Z" fill="#df8246" />
       </svg>
-      <img src="/images/products/oil-gas-boiler.png" alt="" />
     </span>
   );
 }
 
 function Logo() {
   return (
-    <a className="brand" href="#home" aria-label="Nilesh Fabrication home">
-      <BrandEmblem size={44} />
+    <a className="brand" href="#home" aria-label="Nilesh Fabrication & Engineering Services home">
+      <BrandEmblem size={38} />
       <span className="brand-copy">
         <strong>NILESH</strong>
         <span>FABRICATION &amp; ENGINEERING</span>
@@ -292,6 +290,18 @@ function Header() {
 
   return (
     <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
+      <div className="header-topbar">
+        <div className="header-topbar-inner">
+          <span className="topbar-badge">
+            <ShieldCheck size={13} /> IBR Approved Class I Manufacturer · Waluj MIDC, Aurangabad
+          </span>
+          <div className="topbar-contacts">
+            <a href="tel:+919923096940"><Phone size={12} /> +91 99230 96940</a>
+            <span className="topbar-sep" aria-hidden="true" />
+            <a href="mailto:nilesh.boiler@gmail.com"><Mail size={12} /> nilesh.boiler@gmail.com</a>
+          </div>
+        </div>
+      </div>
       <div className="header-inner">
         <Logo />
         <button
@@ -304,13 +314,13 @@ function Header() {
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-          <a href="#manufacturing" onClick={closeMenu}>Process</a>
+          <a href="#manufacturing" onClick={closeMenu}>Manufacturing</a>
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#products" onClick={closeMenu}>Products</a>
           <a href="#gallery" onClick={closeMenu}>Workshop</a>
           <a href="#clients" onClick={closeMenu}>Clients</a>
           <a className="nav-cta" href="#contact" onClick={closeMenu}>
-            Enquire now <ArrowUpRight size={16} />
+            Request Quote <ArrowUpRight size={15} />
           </a>
         </nav>
       </div>
@@ -327,7 +337,7 @@ function Hero() {
       <div className="page-width hero-layout hero-layout-single">
         <div className="hero-content">
           <div className="eyebrow hero-eyebrow"><span /> IBR APPROVED · CLASS I</div>
-          <h1>Industrial boilers built for <span>your process.</span></h1>
+          <h1>Precision Steam Boilers.<br /><span>Engineered to IBR Class I.</span></h1>
           <p className="hero-description">
             Nilesh Fabrication &amp; Engineering Services designs, manufactures and repairs IBR steam boilers, pressure parts, economizers and industrial piping in Waluj MIDC, Aurangabad.
           </p>
@@ -729,7 +739,12 @@ function Clients() {
         <div className="client-grid" aria-label="Featured customer logos">
           {clientLogos.map((client) => (
             <div className="client-logo" key={client.name} title={client.name}>
-              <img src={`/images/clients/${client.image}`} alt={client.name} loading="lazy" />
+              <img
+                src={`/images/clients/${client.image}`}
+                alt={client.name}
+                className={client.image === "brochure-logo-22.png" ? "logo-boost" : undefined}
+                loading="lazy"
+              />
             </div>
           ))}
         </div>
@@ -861,6 +876,8 @@ function Contact() {
         </div>
       </div>
 
+      <EnquiryForm />
+
       <div className="page-width map-wrap">
         <div className="map-header">
           <div>
@@ -890,6 +907,127 @@ function Contact() {
   );
 }
 
+function EnquiryForm() {
+  const [form, setForm] = React.useState({
+    name: "",
+    phone: "",
+    requirement: "Oil & Gas-fired IBR Steam Boiler",
+    capacity: "",
+    message: "",
+  });
+  const [copied, setCopied] = React.useState(false);
+
+  const buildSummary = () => {
+    const lines = [
+      `Hello Nilesh Fabrication & Engineering Services,`,
+      ``,
+      `Name / Company: ${form.name || "-"}`,
+      `Phone: ${form.phone || "-"}`,
+      `Requirement: ${form.requirement}`,
+    ];
+    if (form.capacity.trim()) lines.push(`Capacity / Pressure: ${form.capacity.trim()}`);
+    if (form.message.trim()) lines.push(`Details: ${form.message.trim()}`);
+    return lines.join("\n");
+  };
+
+  const handleWhatsAppSubmit = (e) => {
+    e.preventDefault();
+    window.open(whatsappLink(buildSummary()), "_blank", "noopener,noreferrer");
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(buildSummary());
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="page-width rfq-wrap">
+      <div className="rfq-intro">
+        <div className="eyebrow eyebrow-light"><span /> QUICK RFQ / ENQUIRY</div>
+        <h3>Request a Quote</h3>
+        <p>
+          Fill in your basic requirement and send it directly via WhatsApp or copy the summary to share with your team.
+        </p>
+      </div>
+      <form className="rfq-form" onSubmit={handleWhatsAppSubmit}>
+        <label>
+          <span>Name / Company *</span>
+          <input
+            type="text"
+            required
+            placeholder="e.g. Rajesh Patil, ABC Pharma"
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+          />
+        </label>
+        <label>
+          <span>Phone Number *</span>
+          <input
+            type="tel"
+            required
+            placeholder="+91 98XXXXXXXX"
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+          />
+        </label>
+        <label>
+          <span>Boiler / Service Type</span>
+          <select
+            value={form.requirement}
+            onChange={(e) => setForm({ ...form, requirement: e.target.value })}
+          >
+            <option>Oil &amp; Gas-fired IBR Steam Boiler</option>
+            <option>Solid Fuel-fired IBR Steam Boiler</option>
+            <option>Coil Type Oil / Gas Steam Boiler</option>
+            <option>Horizontal 2 / 3 Pass Small Industrial Boiler</option>
+            <option>Pressure Parts / Economizer Repair</option>
+            <option>Industrial Pipe Fabrication &amp; Erection</option>
+            <option>Spares / Maintenance / Commissioning</option>
+          </select>
+        </label>
+        <label>
+          <span>Capacity / Working Pressure</span>
+          <input
+            type="text"
+            placeholder="e.g. 2,000 kg/h · 10.54 kg/cm² (g)"
+            value={form.capacity}
+            onChange={(e) => setForm({ ...form, capacity: e.target.value })}
+          />
+        </label>
+        <label className="rfq-full">
+          <span>Additional Details</span>
+          <textarea
+            rows={2}
+            placeholder="Fuel type, site location, timeline or repair notes..."
+            value={form.message}
+            onChange={(e) => setForm({ ...form, message: e.target.value })}
+          />
+        </label>
+        <div className="rfq-actions rfq-full">
+          <button type="submit" className="button button-whatsapp">
+            <MessageCircle size={17} /> Send Enquiry on WhatsApp
+          </button>
+          <a
+            className="button button-outline"
+            href={`mailto:nilesh.boiler@gmail.com?subject=${encodeURIComponent(`RFQ: ${form.requirement}`)}&body=${encodeURIComponent(buildSummary())}`}
+          >
+            <Mail size={16} /> Open in Email
+          </a>
+          <button type="button" className="button button-outline" onClick={handleCopy}>
+            {copied ? <Check size={16} /> : null}
+            {copied ? "Copied!" : "Copy Summary"}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 function WhatsAppFloat() {
   return (
     <a
@@ -912,8 +1050,13 @@ function Footer() {
       <div className="page-width footer-inner">
         <Logo />
         <p>IBR Class I Boiler &amp; Pressure Part Manufacturer · Economizer Repairer · Pipe Fabricator</p>
-        <span>GSTIN&nbsp; 27AGTPP6558P1Z3</span>
-        <a href="#home">Back to top ↑</a>
+        <div className="footer-links">
+          <a href="#engineering">Engineering</a>
+          <a href="#gallery">Workshop</a>
+          <a href="#clients">Clients</a>
+          <span>GSTIN&nbsp; 27AGTPP6558P1Z3</span>
+          <a href="#home">Back to top ↑</a>
+        </div>
       </div>
     </footer>
   );
