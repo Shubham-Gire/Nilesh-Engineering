@@ -1251,14 +1251,24 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   bottom: 22px;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 13px 18px;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
   background: #1ea853;
   color: #fff;
-  border-radius: 999px;
+  border-radius: 50%;
   font: 700 13.5px var(--serif);
   box-shadow: 0 10px 28px rgb(0 0 0 / 26%);
   transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.whatsapp-float span {
+  display: none;
+}
+.whatsapp-float-icon {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 .whatsapp-float:hover {
   background: #168f44;
@@ -1391,7 +1401,7 @@ a.contact-card:hover .contact-arrow { color: var(--orange); transform: translate
   .rfq-form { grid-template-columns: 1fr; }
   .rfq-wrap { padding: 22px 18px; }
   .map-frame iframe { height: 280px; }
-  .whatsapp-float { right: 14px; bottom: 14px; padding: 12px 14px; }
+  .whatsapp-float { right: 14px; bottom: 14px; width: 52px; height: 52px; }
   .whatsapp-float span { display: none; }
   .coil-advantages { padding: 26px 22px; }
   .coil-advantages ul { grid-template-columns: 1fr; }

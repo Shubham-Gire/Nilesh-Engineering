@@ -1038,7 +1038,26 @@ function WhatsAppFloat() {
       aria-label="Chat with Nilesh Fabrication on WhatsApp"
       title="WhatsApp Enquiry (+91 99230 96940)"
     >
-      <MessageCircle size={25} />
+      <svg className="whatsapp-float-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          d="M16 3.2A12.8 12.8 0 0 0 5.7 23l-1.5 5.5 5.6-1.4A12.8 12.8 0 1 0 16 3.2Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <text
+          x="16"
+          y="21"
+          fill="currentColor"
+          fontFamily="Arial, sans-serif"
+          fontSize="17"
+          fontWeight="700"
+          textAnchor="middle"
+        >
+          W
+        </text>
+      </svg>
       <span>WhatsApp</span>
     </a>
   );
